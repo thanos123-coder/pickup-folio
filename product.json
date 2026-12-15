@@ -1,0 +1,34 @@
+{
+  "name": "Pickup Folio",
+  "slug": "pickup-folio",
+  "job": "Turn overlapping audiobook correction notes into narrator sessions with lead-in context, original edit points and merged retake ranges.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As an audiobook director, you receive two correction notes at 12 and 14 seconds in the same take. Recording both in one pass would save a restart. Another character speaks at 15 seconds and needs a separate pickup. Use the proofreader’s times and your take list to prepare the session.",
+  "tables": {
+    "takes": "Enter each unique take with chapter, narrator, voice, startMs and endMs on the chapter clock. Each take covers a single voice.",
+    "notes": "Identify each unique note with take, startMs, endMs and the requested fix. Intervals use nonnegative whole milliseconds with exclusive ends and must lie inside the take.",
+    "settings": "One row gives leadMs for playback context and mergeMs for the largest permitted gap, both nonnegative whole milliseconds."
+  },
+  "method": "Within each take, order notes by start. Extend the current retake through each overlapping note or gap within mergeMs. Clip the lead-in to the take start. Group resulting ranges by narrator and voice, retaining chapter and take boundaries.",
+  "handoff": "The director checks pickups for playback start, recording limits and voice. The engineer uses editPoints to trace original note times and instructions to each pickup. Increase mergeMs to compare retake count and recorded duration.",
+  "limits": "Speech rhythm and room tone may require different boundaries. Merging nearby notes can introduce additional narration.",
+  "checks": "Touching notes merge at a zero threshold. Equal timestamps on different takes stay separate. A requested lead before the take begins is clipped.",
+  "pilot": "Try one corrected chapter. Compare restarts and overlooked proof notes with the director’s original session sheet.",
+  "review": {
+    "change": "Playback totals compare the selected merge threshold with the quickest single pass, including the lead available at each take boundary.",
+    "guide": "Compare recordingMs and leadPlaybackMs in playback. Try the suggested mergeMs if the saved time warrants another read of clean speech.",
+    "test": "With separate pickups and a 1,500 ms lead, the example takes 4,900 ms. Joining the first pair lowers that to 4,500 ms.",
+    "limit": "Equal-time gaps favor joining. Totals above the safe integer range appear as exact decimal strings."
+  },
+  "upgrade": {
+    "table": "joins",
+    "title": "Weigh a pickup against a restart",
+    "guide": "Compare clean speech inside a merged pickup with the lead replayed for a separate take. A positive savedByJoiningMs favors joining. Check the neighboring corrections before changing the threshold.",
+    "example": "Joining N1 and N2 repeats 1,100 ms of clean speech but avoids a 1,500 ms lead, saving 400 ms.",
+    "change": "The pickup sheet now prices every clean gap between correction clusters and shows which choice takes less time.",
+    "limit": "The estimate assumes one pass at the original pace. Performance and setup costs can change the best break."
+  },
+  "tip": "Check clipped lead time before sending a pickup to the narrator. Playback starts at the take boundary when the requested lead would reach into the previous take."
+}

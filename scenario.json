@@ -1,0 +1,98 @@
+{
+  "title": "The second correction starts later",
+  "note": "Moving N2 to 14,200 ms leaves a 1,300 ms gap after N1, beyond the 1,100 ms merge limit. Mira now has two pickups, with the second starting playback at 12,700 ms.",
+  "input": {
+    "takes": [
+      {
+        "take": "Pier 1",
+        "chapter": "Three",
+        "narrator": "Rae",
+        "voice": "Mira",
+        "startMs": 11000,
+        "endMs": 15000
+      },
+      {
+        "take": "Pier 2",
+        "chapter": "Three",
+        "narrator": "Rae",
+        "voice": "Guide",
+        "startMs": 15000,
+        "endMs": 17000
+      }
+    ],
+    "notes": [
+      {
+        "note": "N1",
+        "take": "Pier 1",
+        "startMs": 12000,
+        "endMs": 12900,
+        "fix": "Correct street name"
+      },
+      {
+        "note": "N2",
+        "take": "Pier 1",
+        "startMs": 14200,
+        "endMs": 14400,
+        "fix": "Keep the final word"
+      },
+      {
+        "note": "N3",
+        "take": "Pier 2",
+        "startMs": 15000,
+        "endMs": 16100,
+        "fix": "Repeat greeting"
+      }
+    ],
+    "settings": [
+      {
+        "leadMs": 1500,
+        "mergeMs": 1100
+      }
+    ]
+  },
+  "table": "pickups",
+  "expected": [
+    {
+      "pickup": "P1",
+      "narrator": "Rae",
+      "voice": "Guide",
+      "chapter": "Three",
+      "take": "Pier 2",
+      "playMs": 15000,
+      "availableLeadMs": 0,
+      "clippedLeadMs": 1500,
+      "startMs": 15000,
+      "endMs": 16100,
+      "durationMs": 1100,
+      "notes": 1
+    },
+    {
+      "pickup": "P2",
+      "narrator": "Rae",
+      "voice": "Mira",
+      "chapter": "Three",
+      "take": "Pier 1",
+      "playMs": 11000,
+      "availableLeadMs": 1000,
+      "clippedLeadMs": 500,
+      "startMs": 12000,
+      "endMs": 12900,
+      "durationMs": 900,
+      "notes": 1
+    },
+    {
+      "pickup": "P3",
+      "narrator": "Rae",
+      "voice": "Mira",
+      "chapter": "Three",
+      "take": "Pier 1",
+      "playMs": 12700,
+      "availableLeadMs": 1500,
+      "clippedLeadMs": 0,
+      "startMs": 14200,
+      "endMs": 14400,
+      "durationMs": 200,
+      "notes": 1
+    }
+  ]
+}

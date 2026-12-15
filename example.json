@@ -1,0 +1,49 @@
+{
+  "takes": [
+    {
+      "take": "Pier 1",
+      "chapter": "Three",
+      "narrator": "Rae",
+      "voice": "Mira",
+      "startMs": 11000,
+      "endMs": 15000
+    },
+    {
+      "take": "Pier 2",
+      "chapter": "Three",
+      "narrator": "Rae",
+      "voice": "Guide",
+      "startMs": 15000,
+      "endMs": 17000
+    }
+  ],
+  "notes": [
+    {
+      "note": "N1",
+      "take": "Pier 1",
+      "startMs": 12000,
+      "endMs": 12900,
+      "fix": "Correct street name"
+    },
+    {
+      "note": "N2",
+      "take": "Pier 1",
+      "startMs": 14000,
+      "endMs": 14400,
+      "fix": "Keep the final word"
+    },
+    {
+      "note": "N3",
+      "take": "Pier 2",
+      "startMs": 15000,
+      "endMs": 16100,
+      "fix": "Repeat greeting"
+    }
+  ],
+  "settings": [
+    {
+      "leadMs": 1500,
+      "mergeMs": 1100
+    }
+  ]
+}
